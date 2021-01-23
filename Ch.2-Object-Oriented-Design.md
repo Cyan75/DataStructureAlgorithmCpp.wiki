@@ -13,11 +13,23 @@
     <ol>
         <li>Constructor and Distructor
             <ul>
-                <li><b> initialiser list </b></li>
+                <li><b> initialiser list </b>
                 <code> Person::Person(const string& nm, const string& id): name(nm), idNum(id){ }</code>
-                <br>
-                <li><b><u> initialise the base class constructor</u>, and the derived class constructor</b></li>
-                <code>Student::Student(const string& nm, const string& id, const string& maj, int year) : <u>Person(nm, id)</u>, major(maj), gradYear(year) { }</code>
+                <br></li>
+                <li><b><u> initialise the base class constructor</u>, and the derived class constructor</b>
+                <code>Student::Student(const string& nm, const string& id, const string& maj, int year) : <u>Person(nm, id)</u>, major(maj), gradYear(year) { }</code></li>
+                <li>constructor initialisation
+                    <ul>
+                        <li><pre><code>class ClassA
+{
+    ClassA(int& val)<b>:m_val(val)</b>
+    {
+        // instead of m_val = val;
+    }
+}
+                        </code></pre></li>
+                    </ul>
+                </li>
             </ul>
         </li>
         <li>Dynamic Instantiation? the base class distructor is automatically called
@@ -128,7 +140,7 @@ class B : public <b>virtual</b> A
         </li>
         </li>
     </ol>
-    <h3>Templates</h3>
+<h3>2-3. Templates</h3>
     <ol>
         <li>Function Template
             <table>
@@ -175,34 +187,28 @@ BasicVector&lt;T&gt;::BasicVector(int capac)
     <li>Instantiation is done by assigning actual type in the angled brackets 
 <pre><code>BasicVector&lt;int&gt; iv(5); // vector of 5 integers
 BasicVector&lt;double&gt; dv(20); // vector of 20 doubles
-BasicVector&lt;string&gt; sv(10);
+BasicVector&lt;string&gt; sv(10); // vector of 10 strings
 </code></pre>
     </li>
 </ul>
         </li>
-    </ol>
-    <h3>Exceptions</h3>
+        <li>Templated Arguments 
 
-
-    <!--Template
-    <h3> Template </h3>
-    <ul>
-        <li></li>
-        <ul>
-            <li><i>item1-italic</i></li>
-            <li><u>item2-underline</u></li>
-            <li><b>item3-bold</b></li>
-        </ul>
-        <li>
-            <p></p>
         </li>
-    </ul>
-    <ol>
-        <li>item1</li>
-        <li>item2</li>
-        <li>item3</li>
     </ol>
-    -->
+<h3>2-4. Exceptions</h3>
+<ul>
+    <li>specify a function's exception: we don't need to catch exceptions in the function
+        <br><code>void calculator() <b>throw(except1, except2)</b> {. . .}</code>
+    </li>
+    <li>w/o throw: throw any exception
+        <br><pre><code>void func1(); // can throw any exception
+            void func2() throw(); // can throw no exceptions/code></pre>
+    </li>
+    <li>generic excetion class: using this as the base class, for any exception e, we can output e's error message by invoking the inherited getMessage function.</li>
+</ul>
+
+
 </body>
 
 </html>
