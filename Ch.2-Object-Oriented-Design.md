@@ -1,4 +1,5 @@
 <html>
+
 <body>
     <h2> 2. Object-Oriented Design</h2>
     <p>Inheritance, polymorphism, and function overloading support reusable software.</p>
@@ -14,33 +15,37 @@
         <li>Constructor and Distructor
             <ul>
                 <li><b> initialiser list </b>
-                <code> Person::Person(const string& nm, const string& id): name(nm), idNum(id){ }</code>
-                <br></li>
+                    <code> Person::Person(const string& nm, const string& id): name(nm), idNum(id){ }</code>
+                    <br>
+                </li>
                 <li><b><u> initialise the base class constructor</u>, and the derived class constructor</b>
-                <code>Student::Student(const string& nm, const string& id, const string& maj, int year) : <u>Person(nm, id)</u>, major(maj), gradYear(year) { }</code></li>
+                    <code>Student::Student(const string& nm, const string& id, const string& maj, int year) : <u>Person(nm, id)</u>, major(maj), gradYear(year) { }</code>
+                </li>
                 <li>constructor initialisation
                     <ul>
-                        <li><pre><code>class ClassA
+                        <li>
+                            <pre><code>class ClassA
 {
     ClassA(int& val)<b>:m_val(val)</b>
     {
         // instead of m_val = val;
     }
 }
-                        </code></pre></li>
+                        </code></pre>
+                        </li>
                     </ul>
                 </li>
             </ul>
         </li>
         <li>Dynamic Instantiation? the base class distructor is automatically called
-<pre><code>Student* s = new Student("Carol", "34-927", "Physics", 2014);
+            <pre><code>Student* s = new Student("Carol", "34-927", "Physics", 2014);
 delete s;</code></pre>
-                <ul>
-                    <li>calls <code>~Student()</code> and then, calls <code>~Person()</code></li>
-                </ul>
+            <ul>
+                <li>calls <code>~Student()</code> and then, calls <code>~Person()</code></li>
+            </ul>
         </li>
         <li>Static Binding: scope follows obj's <u>declared</u> type
-<pre><code>Person* pp[10];
+            <pre><code>Person* pp[10];
 pp[0] = new Person(...);
 pp[1] = new Student(...);</code></pre>
             <ul>
@@ -50,7 +55,7 @@ pp[1] = new Student(...);</code></pre>
             </ul>
         </li>
         <li>Dynamic Binding: use of <b>virtual functions</b>
-<pre><code>Person* pp[10];
+            <pre><code>Person* pp[10];
 pp[0] = new Person(...);
 pp[1] = new Student(...);</code></pre>
             <ul>
@@ -79,7 +84,7 @@ pp[1] = new Student(...);</code></pre>
                 <li> Pointer of generic(base) class & instantiation of specific(derived) obj.</li>
             </ul>
         <li>Dynamic Casting
-<pre><code>Person* pp[10];
+            <pre><code>Person* pp[10];
 pp[0] = new Person(...);
 pp[1] = new Student(...);
 pp[1]−>changeMajor("English");</code></pre>
@@ -93,7 +98,7 @@ pp[1]−>changeMajor("English");</code></pre>
                 <li> for polymorphic obj( = has at least one virtual function), Dynamic Casting available.</li>
                 <li> Dynamic casting is often applied for casting pointers within the class hierarchy.</li>
                 <li> If an illegal pointer cast is attempted, then the result is a null pointer.</li>
-<pre><code>for (int i = 0; i &#60; 100; i++){
+                <pre><code>for (int i = 0; i &#60; 100; i++){
 Student *sp = dynamic_cast&#60;Student*&#62;(pp[i]);
 <b>if (sp != NULL)</b>
 sp−>changeMajor("Undecided");
@@ -111,7 +116,8 @@ sp−>changeMajor("Undecided");
                         <li>Pure Virtual Function
                             <ul>
                                 <li><code>virtual int foo()<b> = 0</b></code></li>
-<li><pre><code>class A 
+                                <li>
+                                    <pre><code>class A 
 { 
     public: <b>virtual</b> void fn() { } 
 };
@@ -140,7 +146,7 @@ class B : public <b>virtual</b> A
         </li>
         </li>
     </ol>
-<h3>2-3. Templates</h3>
+    <h3>2-3. Templates</h3>
     <ol>
         <li>Function Template
             <table>
@@ -148,25 +154,28 @@ class B : public <b>virtual</b> A
                     <th>Specialised Function</th>
                     <th>Generic Function</th>
                 </tr>
-                <tr><td>
-<pre><code>int integerMin(int a, int b)
+                <tr>
+                    <td>
+                        <pre><code>int integerMin(int a, int b)
 { 
     return (a < b ? a : b); 
 }</code></pre>
-</td>
-<td>
+                    </td>
+                    <td>
 
-<pre><code>template &lt;typename T&gt;
+                        <pre><code>template &lt;typename T&gt;
 T genericMin(T a, T b) 
 { 
     return (a < b ? a : b); 
 }</code></pre>
-</td>
-</tr>
-            </table></li>
+                    </td>
+                </tr>
+            </table>
+        </li>
         <li>Class Template
-            <ul><li>First Define a member function
-<pre><code>template &lt;typename T&gt;
+            <ul>
+                <li>First Define a member function
+                    <pre><code>template &lt;typename T&gt;
 class BasicVector 
 { 
     public:
@@ -176,37 +185,38 @@ class BasicVector
     private:
     T* a; ///// array
     int capacity; ////// length of the array
-};</code></pre></li>
-    <li>Then, define another member function out of the class(e.g.constructor)
-<pre><code>template &lt;typename T&gt; // constructor
+};</code></pre>
+                </li>
+                <li>Then, define another member function out of the class(e.g.constructor)
+                    <pre><code>template &lt;typename T&gt; // constructor
 BasicVector&lt;T&gt;::BasicVector(int capac) 
 { capacity = capac;
     a = new T[capacity]; // allocate array storage
 }</code></pre>
-    </li>
-    <li>Instantiation is done by assigning actual type in the angled brackets 
-<pre><code>BasicVector&lt;int&gt; iv(5); // vector of 5 integers
+                </li>
+                <li>Instantiation is done by assigning actual type in the angled brackets
+                    <pre><code>BasicVector&lt;int&gt; iv(5); // vector of 5 integers
 BasicVector&lt;double&gt; dv(20); // vector of 20 doubles
 BasicVector&lt;string&gt; sv(10); // vector of 10 strings
 </code></pre>
-    </li>
-</ul>
+                </li>
+            </ul>
         </li>
-        <li>Templated Arguments 
-
-        </li>
+        <li>Templated Arguments</li>
     </ol>
-<h3>2-4. Exceptions</h3>
-<ul>
-    <li>specify a function's exception: we don't need to catch exceptions in the function
-        <br><code>void calculator() <b>throw(except1, except2)</b> {. . .}</code>
-    </li>
-    <li>w/o throw: throw any exception
-        <br><pre><code>void func1(); // can throw any exception
+    <h3>2-4. Exceptions</h3>
+    <ul>
+        <li>specify a function's exception: we don't need to catch exceptions in the function
+            <br><code>void calculator() <b>throw(except1, except2)</b> {. . .}</code>
+        </li>
+        <li>w/o throw: throw any exception
+            <br>
+            <pre><code>void func1(); // can throw any exception
             void func2() throw(); // can throw no exceptions/code></pre>
-    </li>
-    <li>generic excetion class: using this as the base class, for any exception e, we can output e's error message by invoking the inherited getMessage function.</li>
-</ul>
+        </li>
+        <li>generic excetion class: using this as the base class, for any exception e, we can output e's error message
+            by invoking the inherited getMessage function.</li>
+    </ul>
 
 
 </body>
