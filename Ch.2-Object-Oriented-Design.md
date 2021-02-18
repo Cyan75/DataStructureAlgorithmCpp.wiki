@@ -15,11 +15,11 @@
         <li>Constructor and Distructor
             <ul>
                 <li><b> initialiser list </b>
-                    <code> Person::Person(const string& nm, const string& id): name(nm), idNum(id){ }</code>
+                    <br><code> Person::Person(const string& nm, const string& id): name(nm), idNum(id){ }</code>
                     <br>
                 </li>
                 <li><b><u> initialise the base class constructor</u>, and the derived class constructor</b>
-                    <code>Student::Student(const string& nm, const string& id, const string& maj, int year) : <u>Person(nm, id)</u>, major(maj), gradYear(year) { }</code>
+                    <br><code>Student::Student(const string& nm, const string& id, const string& maj, int year) : <u>Person(nm, id)</u>, major(maj), gradYear(year) { }</code>
                 </li>
                 <li>constructor initialisation
                     <ul>
