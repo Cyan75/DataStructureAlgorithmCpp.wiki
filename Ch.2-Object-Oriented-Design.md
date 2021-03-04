@@ -217,7 +217,12 @@ BasicVector&lt;string&gt; sv(10); // vector of 10 strings
         <li>generic excetion class: using this as the base class, for any exception e, we can output e's error message
             by invoking the inherited getMessage function.</li>
     </ul>
-
+<ul>
+<li>In object-oriented programming, some writers say that you instantiate a class to create an object, a concrete instance of the class. The object is an executable file that you can run in a computer.
+</li>
+<li>2) In the object-oriented programming language, Java, the object that you instantiate from a class is, confusingly enough, called a class instead of an object. In other words, using Java, you instantiate a class to create a specific class that is also an executable file you can run in a computer.
+</li>
+</ul>
 
 </body>
 
